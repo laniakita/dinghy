@@ -150,12 +150,12 @@ impl IosDevice {
             return self.run_remote_with_ios_deploy(build_bundle, args, envs, debugger);
         }
         let app_list = process::Command::new("pymobiledevice3")
-            .args("apps list --no-color --udid".split_whitespace())
+            .args("--no-color apps list --udid".split_whitespace())
             .arg(&self.id)
             .output()?;
         let app_list = json::parse(std::str::from_utf8(&app_list.stdout)?).with_context(|| {
             format!(
-                "Ran `pymobiledevice3 apps list --no-color --udid {}`, could not parse expected JSON output.", self.id,
+                "Ran `pymobiledevice3 --no-color apps list --udid {}`, could not parse expected JSON output.", self.id,
             )
         })?;
         let app_path = build_bundle.bundle_dir.to_string_lossy();
